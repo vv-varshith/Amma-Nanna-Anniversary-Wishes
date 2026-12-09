@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>అమ్మ & నాన్న | పెళ్లిరోజు శుభాకాంక్షలు</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap');
+:root{--gold:#f8d98a;--cream:#fff4e6;--pink:#ffb6c9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'Noto Sans Telugu','Nirmala UI',sans-serif;background:#140b20;overflow:hidden}
+.backdrop{position:fixed;inset:0;background:radial-gradient(circle at 18% 20%,#6d294e 0,transparent 36%),radial-gradient(circle at 85% 75%,#35235e 0,transparent 40%),linear-gradient(135deg,#160c25,#35172e 55%,#11152d);z-index:-2}
+.backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0003,transparent,#0004);z-index:-1}
+.sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sparkles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe6a6;box-shadow:0 0 14px 3px #ffd98a88;animation:float 8s infinite ease-in-out}
+@keyframes float{0%,100%{transform:translateY(20px);opacity:.2}50%{transform:translateY(-60px);opacity:1}}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.panel{width:min(900px,100%);text-align:center;position:relative;padding:clamp(25px,5vw,58px) clamp(18px,5vw,62px);border:1px solid #f8d98a66;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 25px 90px #0008,inset 0 0 35px #ffdf9c0b;backdrop-filter:blur(12px)}
+.ornament{font-size:clamp(25px,4vw,38px);color:var(--gold);letter-spacing:10px}
+.kicker{color:#f7dba7;font-size:clamp(13px,2vw,17px);letter-spacing:2px;margin:14px 0}
+h1{font-family:'Noto Serif Telugu','Nirmala UI',serif;font-size:clamp(31px,6vw,58px);line-height:1.45;margin:8px 0;color:#ffe8b5;text-shadow:0 4px 22px #ffb7c966}
+.names{font-size:clamp(22px,4vw,34px);color:#ffd0df;margin:10px 0 20px}
+.line{width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto}
+.quote{font-family:'Noto Serif Telugu','Nirmala UI',serif;font-size:clamp(19px,3vw,29px);line-height:1.9;min-height:135px;display:flex;align-items:center;justify-content:center;text-wrap:balance;opacity:1;transition:opacity .55s,transform .55s}
+.quote.fade{opacity:0;transform:translateY(12px)}
+.sub{color:#f7dfd5;font-size:clamp(14px,2vw,18px);line-height:1.9;margin:8px auto;max-width:680px}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+button,.upload{border:1px solid #f8d98a99;border-radius:999px;padding:12px 22px;color:#281629;background:linear-gradient(135deg,#ffe6ad,#eebc72);font:600 15px 'Noto Sans Telugu','Nirmala UI',sans-serif;cursor:pointer;box-shadow:0 8px 25px #0003;transition:.2s}
+button:hover,.upload:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary,.upload{background:#ffffff12;color:#ffe8c2}
+input[type=file]{display:none}
+.status{font-size:13px;color:#f2d8c8;margin-top:18px}
+.progress{height:3px;background:#ffffff20;border-radius:9px;margin:20px auto 0;max-width:360px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.player{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;color:#f7dfd5;font-size:13px;flex-wrap:wrap}
+audio{width:min(320px,100%);height:34px;filter:sepia(.2) saturate(.7)}
+.footer{font-size:12px;color:#e9cdbd99;margin-top:25px}
+@media(max-height:700px){.panel{padding-top:20px;padding-bottom:20px}.quote{min-height:90px}.line{margin:12px auto}.ornament{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="backdrop"></div><div class="sparkles" id="sparkles"></div>
+<main class="wrap"><section class="panel">
+<div class="ornament">✧ ❀ ✧</div>
+<div class="kicker">మనసారా… ప్రేమతో…</div>
+<h1>పెళ్లిరోజు శుభాకాంక్షలు</h1>
+<div class="names">ప్రియమైన అమ్మ & నాన్నకు ❤️</div>
+<div class="line"></div>
+<div class="quote" id="quote" aria-live="polite">మీ ఇద్దరి ప్రేమే మా ఇంటికి అందం… మీ అనుబంధమే మా కుటుంబానికి బలం.</div>
+<p class="sub" id="sub">మీ జీవిత ప్రయాణం ఇలాగే ప్రేమ, ఆనందం, ఆరోగ్యం, నవ్వులతో నిండిపోవాలని మనస్ఫూర్తిగా కోరుకుంటున్నాను.</p>
+<div class="progress"><span id="progress"></span></div>
+<div class="controls">
+<button id="start">▶ శుభాకాంక్షలు ప్రారంభించు</button>
+<button class="secondary" id="next">తర్వాతి కోట్ ❯</button>
+<button class="secondary" id="pause">Ⅱ ఆపు</button>
+</div>
+<div class="player">
+<span>🎵 పాట:</span>
+<audio id="music" controls preload="metadata">
+<source src="assets/Kalyanam_Vybhogam.mp3" type="audio/mpeg">
+</audio>
+<label class="upload" for="songFile">మరో MP3 ఎంచుకోండి</label>
+<input id="songFile" type="file" accept="audio/mpeg,audio/mp3,audio/*">
+</div>
+<div class="status" id="status">పాట సిద్ధంగా ఉంది. ప్రారంభించు నొక్కితే కోట్స్ ఆటోమేటిక్‌గా మారుతాయి.</div>
+<div class="footer">అమ్మా నాన్నా… మీ ఇద్దరికీ మా ప్రేమ ఎప్పటికీ ❤️</div>
+</section></main>
+<script>
+const slides = [
+["మీ ఇద్దరి ప్రేమే మా ఇంటికి అందం… మీ అనుబంధమే మా కుటుంబానికి బలం.","మీరు కలిసుంటే ప్రతి రోజూ పండుగే. మీ ప్రేమ ఎప్పటికీ ఇలాగే నిలవాలి."],
+["రెండు మనసులు ఒక్కటై మొదలైన మీ ప్రయాణం… ఎన్నో మధుర జ్ఞాపకాలతో సాగాలి.","మీ నవ్వులు మా ఇంటిని వెలిగించాలి. మీ అడుగులు ఆనందంగా ముందుకు సాగాలి."],
+["అమ్మ ప్రేమలో ఆప్యాయత… నాన్న ప్రేమలో ధైర్యం… ఈ రెండూ మా జీవితానికి అమూల్యమైన వరాలు.","మీ ఇద్దరి ఆశీర్వాదం మా జీవితాలకు ఎప్పటికీ అండగా ఉండాలి."],
+["కాలం మారినా, రోజులు గడిచినా… మీ ఇద్దరి మధ్య ప్రేమ మాత్రం రోజురోజుకీ పెరుగుతూనే ఉండాలి.","మీ బంధం ఇలాగే నమ్మకం, గౌరవం, సంతోషాలతో బలంగా ఉండాలి."],
+["మీరు కలిసి నడిచిన ప్రతి అడుగు ఒక అందమైన కథ… మీ ముందున్న ప్రతి అడుగు మరింత అందమైన భవిష్యత్తు కావాలి.","ఆరోగ్యం, ఆయురారోగ్యం, ప్రశాంతత మీ ఇద్దరికీ ఎల్లప్పుడూ తోడుగా ఉండాలి."],
+["మా కోసం మీరు చేసిన ప్రతి త్యాగానికి… చెప్పలేనంత ప్రేమతో ఈ చిన్న శుభాకాంక్షలు.","మీకు తిరిగి ఇవ్వగలిగేది మా ప్రేమ, గౌరవం, కృతజ్ఞత మాత్రమే."],
+["మీరు మా అమ్మానాన్నలు మాత్రమే కాదు… మా మొదటి గురువులు, మా బలం, మా ప్రపంచం.","మీ ఇద్దరి ముఖాల్లో చిరునవ్వు ఎప్పటికీ చెరిగిపోకూడదు."],
+["ప్రతి ఉదయం కొత్త ఆశతో… ప్రతి సాయంత్రం మధురమైన జ్ఞాపకంతో… మీ జీవితం సాగిపోవాలి.","మీ జంటకు ప్రేమతో నిండిన పెళ్లిరోజు శుభాకాంక్షలు!"],
+["ఈ అందమైన బంధం ఎన్నో వసంతాలు చూడాలి… మీ ఇద్దరూ కలకాలం సంతోషంగా ఉండాలి.","అమ్మా నాన్నా, మీ ఇద్దరినీ చాలా చాలా ప్రేమిస్తున్నాను! ❤️"]
+];
+let index=0, timer=null, running=false;
+const quote=document.getElementById('quote'), sub=document.getElementById('sub'), progress=document.getElementById('progress'), status=document.getElementById('status'), music=document.getElementById('music');
+function show(i){
+ index=(i+slides.length)%slides.length; quote.classList.add('fade');
+ setTimeout(()=>{quote.textContent=slides[index][0];sub.textContent=slides[index][1];quote.classList.remove('fade');progress.style.width=((index+1)/slides.length*100)+'%';},350);
+}
+function start(){
+ if(running)return; running=true; show(index);
+ timer=setInterval(()=>show(index+1),8500);
+ music.play().then(()=>status.textContent='పాట ప్లే అవుతోంది • శుభాకాంక్షలు ఆటోమేటిక్‌గా మారుతాయి').catch(()=>status.textContent='బ్రౌజర్ పాటను ఆటోప్లే చేయలేదు. పాటలో ▶ నొక్కండి; కోట్స్ ఆటోమేటిక్‌గా మారుతాయి.');
+}
+function pause(){running=false;clearInterval(timer);timer=null;music.pause();status.textContent='శుభాకాంక్షలు ఆగాయి. మళ్లీ ప్రారంభించడానికి బటన్ నొక్కండి.';}
+document.getElementById('start').addEventListener('click',start);
+document.getElementById('next').addEventListener('click',()=>show(index+1));
+document.getElementById('pause').addEventListener('click',pause);
+document.getElementById('songFile').addEventListener('change',e=>{
+ const file=e.target.files[0]; if(!file)return;
+ const old=music.dataset.url; if(old)URL.revokeObjectURL(old);
+ const url=URL.createObjectURL(file); music.dataset.url=url; music.src=url; music.load();
+ status.textContent='మీరు ఎంచుకున్న పాట సిద్ధంగా ఉంది: '+file.name;
+});
+for(let i=0;i<38;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*8)+'s';s.style.animationDuration=(6+Math.random()*7)+'s';document.getElementById('sparkles').appendChild(s);}
+</script>
+</body></html>
